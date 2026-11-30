@@ -37,6 +37,10 @@ the owner to run `jb` or any procedure below: run it yourself and report.
 7. **Commits** go through the hooks; never bypass them (`--no-verify`). If a
    hook refuses, fix the cause. The agent hooks `jb guard` and `jb stop`
    enforce this and R0.6.
+8. **The owner says "commit".** That word is the whole instruction: run
+   `scripts/check`, split the changes by concern, commit each with a message
+   per R3.3 and report the subjects in one line each. No confirmation, no
+   message drafts to approve.
 
 ## R1. Working with the owner
 
@@ -83,7 +87,11 @@ the owner to run `jb` or any procedure below: run it yourself and report.
      the change does for the user or the code, in plain words:
      `fix: give a tap time to become a double-tap`.
    - Breaking change: `feat!: …` plus a `BREAKING CHANGE:` line in the body.
-   - The body (optional) says why, not what.
+   - Subject only, by default. A body is the exception: one or two lines,
+     only when the reason would surprise a reader of the diff. Never a list
+     of files or changes, a test report or a narration of the work.
+   - Direct and plain: `fix: keep the cursor after paste`, not
+     `fix: improve paste handling` with five bullets under it.
    `.githooks/commit-msg` enforces the header.
 4. No agent attribution, ever: no `Co-authored-by:` trailers, no "Generated
    with" lines, no tool signatures, no agent-named branches. Agent tooling
@@ -92,6 +100,9 @@ the owner to run `jb` or any procedure below: run it yourself and report.
 5. Merge by rebase: history stays linear and each commit message is the
    record. Delete the branch after merging.
 6. One concern per pull request. A pull request passes CI before it merges.
+   Its title is a commit subject (R3.3); its body is one to three plain
+   sentences on what changes, or empty. No headings, test plans, checklists
+   or summaries of the commits: the commits and CI already say that.
 7. Never rewrite `main`'s published history without the owner asking.
 
 ## R4. Versions and releases
