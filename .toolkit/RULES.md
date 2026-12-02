@@ -37,6 +37,10 @@ the owner to run `jb` or any procedure below: run it yourself and report.
 7. **Commits** go through the hooks; never bypass them (`--no-verify`). If a
    hook refuses, fix the cause. The agent hooks `jb guard` and `jb stop`
    enforce this and R0.6.
+8. **The owner says "commit".** That word is the whole instruction: run
+   `scripts/check`, split the changes by concern, commit each with a message
+   per R3.3 and report the subjects in one line each. No confirmation, no
+   message drafts to approve.
 
 ## R1. Working with the owner
 
@@ -44,7 +48,8 @@ the owner to run `jb` or any procedure below: run it yourself and report.
    procedure the owner started (a new project, an adoption, a release).
    Push only when the owner asks; asking for a release counts.
 2. Ask before anything leaves this machine: publishing, deploying, opening a
-   pull request, creating a repo, posting to any service.
+   pull request, creating a repo, posting to any service (Plane work items
+   excepted, R11.5).
 3. When a choice is the owner's (product, money, security, data, anything
    hard to reverse), ask. Otherwise pick the sensible default, say which, and go.
 4. Report what was actually run and what it showed. A check that was skipped
@@ -83,7 +88,11 @@ the owner to run `jb` or any procedure below: run it yourself and report.
      the change does for the user or the code, in plain words:
      `fix: give a tap time to become a double-tap`.
    - Breaking change: `feat!: …` plus a `BREAKING CHANGE:` line in the body.
-   - The body (optional) says why, not what.
+   - Subject only, by default. A body is the exception: one or two lines,
+     only when the reason would surprise a reader of the diff. Never a list
+     of files or changes, a test report or a narration of the work.
+   - Direct and plain: `fix: keep the cursor after paste`, not
+     `fix: improve paste handling` with five bullets under it.
    `.githooks/commit-msg` enforces the header.
 4. No agent attribution, ever: no `Co-authored-by:` trailers, no "Generated
    with" lines, no tool signatures, no agent-named branches. Agent tooling
@@ -92,6 +101,9 @@ the owner to run `jb` or any procedure below: run it yourself and report.
 5. Merge by rebase: history stays linear and each commit message is the
    record. Delete the branch after merging.
 6. One concern per pull request. A pull request passes CI before it merges.
+   Its title is a commit subject (R3.3); its body is one to three plain
+   sentences on what changes, or empty. No headings, test plans, checklists
+   or summaries of the commits: the commits and CI already say that.
 7. Never rewrite `main`'s published history without the owner asking.
 
 ## R4. Versions and releases
@@ -249,3 +261,27 @@ Optional, when the project has them: `DESIGN.md` (UI system),
    the sources and the command.
 8. Favicons, `apple-touch-icon` and maskable web icons are outside this
    grid: square and full bleed, because the platform masks them.
+
+## R11. Tasks live in Plane
+
+The owner tracks work in Plane, self-hosted at https://plane.home.jbroom.ca
+(workspace `jbroom`), reached through the `plane` MCP server. It is where
+work survives the session: what is left, what was decided to do later, where
+a long task stands.
+
+1. Each repository has one Plane project, matched by name (`jb-toolkit` is
+   "jb toolkit", identifier `JB`). If none exists, create it with the repo's
+   one-line description and a short uppercase identifier, and tell the owner.
+2. Read the project's open work items when the owner asks what is next, or
+   before starting work that may already be tracked.
+3. Create a work item for every follow-up that will not be done in this
+   session: a deferred fix, a known gap, an idea the owner liked, a step
+   blocked on the owner. One item per piece of work, titled as the action,
+   with enough in the description for a later session to start cold.
+4. A task that spans sessions gets a work item at the start; update it with
+   where things stand before the session ends, and close it when done.
+5. Creating and updating work items in Plane is not "posting to a service"
+   under R1.2: it is the owner's own tracker. Deleting items or projects
+   still needs the owner.
+6. Without the `plane` MCP server (another agent, another machine), say so
+   once and list the follow-ups in the final report instead.
